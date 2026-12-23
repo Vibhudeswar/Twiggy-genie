@@ -1,0 +1,32 @@
+[project]
+name = "twiggy-genie-backend"
+version = "0.1.0"
+description = "Twiggy Genie AI Food Ordering Platform - Commerce API, MCP Server, and Genie Agent"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "sqlalchemy>=2.0.36",
+    "alembic>=1.14.0",
+    "psycopg[binary]>=3.2.3",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "python-dotenv>=1.0.1",
+    "pyjwt>=2.10.0",
+    "bcrypt>=4.2.0",
+    "httpx>=0.28.0",
+    "mcp>=1.2.0",
+    "google-genai>=1.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx2>=2.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_default_fixture_loop_scope = "function"
